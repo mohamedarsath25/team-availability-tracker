@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Availability Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand-icon">T</div>
+      <div><h1>Team Availability Tracker</h1><p>Manage your team's availability at a glance.</p></div>
+      <span class="team-label">TEAM</span>
+    </header>
+
+    <section class="content">
+      <div class="page-heading">
+        <div><h2>Team members</h2><p>Change a status using the toggle on the right.</p></div>
+        <div class="summary"><span class="summary-dot"></span><span id="available-count">0 available</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-head"><span>Member</span><span>Role</span><span>Status</span></div>
+        <div id="team-list"><div class="loading">Loading team…</div></div>
+      </div>
+      <p id="status-message" role="status" aria-live="polite"></p>
+    </section>
+    <footer>Team Availability Tracker <span>·</span> Changes are saved automatically</footer>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
